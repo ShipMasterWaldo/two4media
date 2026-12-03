@@ -497,3 +497,31 @@ label{gap:8px}textarea{min-height:110px}
  .dt p{margin-top:6px;font-size:14.5px;line-height:1.5}
  .dt .go{top:16px;right:16px;width:40px;height:40px}.dt .go svg{width:16px;height:16px}
 }
+
+/* ---------- inner pages: tighten the roomy spots ---------- */
+.band{padding:clamp(56px,6vw,96px) 0}
+.phead .in{padding:calc(96px + clamp(20px,3.5vw,56px)) var(--gut) clamp(40px,5vw,72px)}
+.about{gap:clamp(32px,5vw,80px)}
+.about .tag{margin:16px 0 24px}.about p+p{margin-top:16px}
+.mosaic{grid-template-rows:clamp(150px,16vw,230px) clamp(150px,16vw,230px);gap:14px}
+.wgrid{gap:clamp(32px,5vw,80px)}.wgrid .intro{margin-top:20px}
+.shead{margin-bottom:clamp(32px,3.5vw,48px)}
+footer{padding:clamp(44px,5vw,72px) 0 36px}
+footer small{margin-top:12px;padding-top:24px}
+@media(max-width:860px){
+ .phead .in{padding-top:118px;padding-bottom:40px;gap:18px}
+ .phead h1{font-size:clamp(44px,12vw,64px)}
+ .crumb{margin-bottom:16px}
+ .band{padding:48px 0}
+ .mosaic{grid-template-rows:140px 140px;gap:10px}
+ .wl li{padding:16px 18px}
+ .cta .r{min-height:180px}.cta .l{padding:36px 24px}.cta .acts{margin-top:24px}
+ .sim{aspect-ratio:16/10}.srow{gap:24px}.srow+.srow{margin-top:56px}
+ .stx>p{font-size:16px}.stx ul{margin-top:16px}.stx li{padding:8px 0;font-size:15px}.stx .btn{margin-top:20px}
+ .locs{gap:10px}.loc{padding:22px 24px}.loc h3{margin:6px 0 8px}
+ .cl{margin-top:20px}.ci{padding:14px 16px}
+ .ixhead{margin-bottom:20px}
+ footer{padding:44px 0 32px}footer .wrap{gap:20px}
+}
+@media(max-width:480px){.stx ul{grid-template-columns:1fr 1fr;gap:0 16px}.stx li{font-size:14px}}
+@media(max-width:600px){#process .steps{gap:10px}#process .steps li{padding:18px 20px}#process .steps li::before{margin-bottom:8px}#process .steps li::after{top:22px;right:20px}#process .steps b{font-size:18px;margin-bottom:4px}}
