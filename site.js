@@ -2,7 +2,11 @@
 const nav=document.getElementById('nav'),menu=document.getElementById('menu'),links=document.getElementById('links');
 const onScroll=()=>nav.classList.toggle('stuck',scrollY>120);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-menu.onclick=()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+const setM=o=>{links.classList.toggle('open',o);nav.classList.toggle('menu-open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.classList.toggle('lock',o)};
+menu.onclick=()=>setM(!links.classList.contains('open'));
+links.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){setM(false);menu.focus()}});
+addEventListener('resize',()=>{if(innerWidth>960&&links.classList.contains('open'))setM(false)});
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* hidden touch: slide the hero aside to reveal socials */
@@ -11,7 +15,7 @@ if(sb&&stage){
  const set=o=>{stage.classList.toggle('is-soc',o);nav.classList.toggle('is-soc',o);document.documentElement.classList.toggle('lock',o);sb.setAttribute('aria-expanded',o);sb.setAttribute('aria-label',o?'Hide social media':'Show our social media');if(o){sp.removeAttribute('inert')}else{sp.setAttribute('inert','')}};
  sb.addEventListener('click',()=>{const o=!stage.classList.contains('is-soc');
   if(o&&scrollY>40){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>set(true),450)}else set(o);
-  links.classList.remove('open')});
+  setM(false)});
  stage.addEventListener('click',e=>{if(stage.classList.contains('is-soc')&&!e.target.closest('.socp'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('is-soc')){set(false);sb.focus()}});
  const ov=document.getElementById('over');const vis=()=>{const edge=ov?ov.getBoundingClientRect().top:stage.getBoundingClientRect().bottom;const gone=edge<nav.offsetHeight+8;sb.classList.toggle('gone',gone);sb.tabIndex=gone?-1:0;sb.setAttribute('aria-hidden',gone)};
