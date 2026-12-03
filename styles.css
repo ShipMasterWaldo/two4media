@@ -536,3 +536,17 @@ footer small{margin-top:12px;padding-top:24px}
  .swb i{display:block;height:100%;width:11.1%;background:var(--ink);transform-origin:left;transition:width .3s cubic-bezier(.22,1,.36,1)}
  .swh{display:flex;align-items:center;gap:6px}
 }
+
+/* ---------- project panel: fit the window, no scrolling ---------- */
+.drw .pan{display:flex;flex-direction:column;overflow:hidden;padding:clamp(18px,2.6vh,36px) clamp(20px,3vw,44px)}
+.pan header{flex:none;margin-bottom:clamp(10px,2vh,24px)}
+.pan h2{flex:none;font-size:clamp(28px,min(3.4vw,5vh),48px)}
+.pan .meta{flex:none;margin:8px 0 clamp(12px,2vh,22px)}
+.shots{flex:1 1 auto;min-height:140px;margin-bottom:clamp(14px,2.2vh,26px);display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+.shots img,.shots img:first-child,.shots img:only-child{aspect-ratio:auto;height:100%;width:100%;min-height:0;grid-column:auto;border-radius:12px}
+.shots[data-n="1"]{--c:1}.shots[data-n="3"] img:first-child{grid-row:span 2}.shots[data-n="5"] img:first-child{grid-row:span 2}
+.pan h3{flex:none;font-size:16px;margin:0 0 6px}
+.pan #dB{flex:none;margin-bottom:clamp(12px,2vh,22px);font-size:clamp(14.5px,1.8vh,16.5px);line-height:1.6}
+.pan ul{flex:none;margin:0 0 clamp(14px,2.2vh,24px);gap:6px}.pan li{padding:6px 12px;font-size:13.5px}
+.pan>.btn{flex:none;align-self:flex-start}
+@media(max-width:600px){.pan .nv button{width:42px;height:42px}.pan>.btn{align-self:stretch;min-height:50px}}
