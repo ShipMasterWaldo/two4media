@@ -537,7 +537,8 @@ footer small{margin-top:12px;padding-top:24px}
  .swh{display:flex;align-items:center;gap:6px}
 }
 
-/* ---------- project panel: fit the window, no scrolling ---------- */
+/* ---------- project panel: fit the window on desktop only ---------- */
+@media(min-width:861px){
 .drw .pan{display:flex;flex-direction:column;overflow:hidden;padding:clamp(18px,2.6vh,36px) clamp(20px,3vw,44px)}
 .pan header{flex:none;margin-bottom:clamp(10px,2vh,24px)}
 .pan h2{flex:none;font-size:clamp(28px,min(3.4vw,5vh),48px)}
@@ -549,4 +550,4 @@ footer small{margin-top:12px;padding-top:24px}
 .pan #dB{flex:none;margin-bottom:clamp(12px,2vh,22px);font-size:clamp(14.5px,1.8vh,16.5px);line-height:1.6}
 .pan ul{flex:none;margin:0 0 clamp(14px,2.2vh,24px);gap:6px}.pan li{padding:6px 12px;font-size:13.5px}
 .pan>.btn{flex:none;align-self:flex-start}
-@media(max-width:600px){.pan .nv button{width:42px;height:42px}.pan>.btn{align-self:stretch;min-height:50px}}
+}
