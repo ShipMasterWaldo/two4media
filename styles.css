@@ -490,3 +490,10 @@ label{gap:8px}textarea{min-height:110px}
 }
 @media(max-width:600px){.hero .strip{display:none}}
 .pan .nv button{display:grid;place-items:center}.pan .nv button svg{pointer-events:none}.btn svg,.mq svg{flex:none}
+@media(max-width:560px){
+ .disc{gap:12px}
+ .band.tight .dt,.dt{min-height:190px;padding:20px;border-radius:18px}
+ .dt h3{font-size:24px}.dt small{margin-bottom:6px;font-size:13px}
+ .dt p{margin-top:6px;font-size:14.5px;line-height:1.5}
+ .dt .go{top:16px;right:16px;width:40px;height:40px}.dt .go svg{width:16px;height:16px}
+}
