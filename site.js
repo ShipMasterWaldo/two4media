@@ -35,3 +35,14 @@ if(over&&hero){
  size();fx();
 }
 }
+{
+/* process steps: swipe counter on phones */
+const sl=document.getElementById('stepsList'),n=document.getElementById('swN'),bar=document.getElementById('swBar');
+if(sl&&n&&bar){
+ const items=[...sl.children];
+ const upd=()=>{const x=sl.scrollLeft,w=items[0].offsetWidth+12;const i=Math.min(items.length-1,Math.round(x/w));
+  const end=sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-4;const k=end?items.length-1:i;
+  n.textContent=String(k+1).padStart(2,'0');bar.style.width=((k+1)/items.length*100)+'%'};
+ sl.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+}
+}
