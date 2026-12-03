@@ -489,3 +489,4 @@ label{gap:8px}textarea{min-height:110px}
  .links .mf .mq{color:#121a0a!important;padding:0 24px!important}
 }
 @media(max-width:600px){.hero .strip{display:none}}
+.pan .nv button{display:grid;place-items:center}.pan .nv button svg{pointer-events:none}.btn svg,.mq svg{flex:none}
